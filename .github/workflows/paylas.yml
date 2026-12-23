@@ -1,7 +1,7 @@
 name: Deneme reelsi paylas
+# Her calisma bir sonrakini kendisi baslatir. Bekleme, ortamlarin (bekle-15/45/120/360)
+# bekleme sayaciyla yapilir; beklerken makine calismaz.
 on:
-  schedule:
-    - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
     inputs:
       kontrol:
@@ -11,18 +11,24 @@ on:
       kontrol_id:
         description: 'Istersen bir video numarasi: hazirlik denemesi yapar, yayinlamaz'
         default: ''
+      ortam:
+        description: 'Bekleme ortami (elle baslatirken hemen kalsin)'
+        default: 'hemen'
 permissions:
   contents: write
+  actions: write
 concurrency:
-  group: paylas
+  group: ${{ inputs.kontrol && 'kontrol' || 'paylas' }}
   cancel-in-progress: false
 jobs:
   paylas:
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    environment: ${{ inputs.ortam || 'hemen' }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           filter: blob:none
           sparse-checkout: |
             /*
@@ -31,11 +37,11 @@ jobs:
       - name: Calistir
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          SADECE_KONTROL: ${{ github.event_name == 'workflow_dispatch' && inputs.kontrol && '1' || '0' }}
+          SADECE_KONTROL: ${{ inputs.kontrol && '1' || '0' }}
           KONTROL_ID: ${{ inputs.kontrol_id }}
         run: python3 paylas.py
       - name: Durumu kaydet
-        if: always()
+        if: ${{ !cancelled() && !inputs.kontrol }}
         run: |
           python3 - <<'P'
           import json,os,subprocess
@@ -49,6 +55,19 @@ jobs:
           git -c user.name='paylas' -c user.email='paylas@users.noreply.github.com' commit -qm 'durum guncellendi'
           for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
           exit 1
+      - name: Sonrakini baslat
+        if: ${{ !cancelled() && !inputs.kontrol }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          O=$(python3 sonraki.py)
+          echo "Sonraki: $O"
+          [ "$O" = bitti ] && exit 0
+          for i in 1 2 3 4 5; do
+            gh workflow run paylas.yml -R "$GITHUB_REPOSITORY" --ref main -f kontrol=false -f ortam="$O" && exit 0
+            sleep 20
+          done
+          exit 1
       - name: Hata varsa haber ver
-        if: always()
+        if: ${{ !cancelled() }}
         run: '[ ! -f HATA_VAR ]'

@@ -1,0 +1,33 @@
+name: Bekci
+# Zincir koparsa yeniden baslatir.
+on:
+  schedule:
+    - cron: '11 */2 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: write
+jobs:
+  bak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/v/
+          sparse-checkout-cone-mode: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ "$(python3 sonraki.py)" = bitti ] && { echo 'Plan bitti'; exit 0; }
+          N=0
+          for s in waiting in_progress queued pending requested; do
+            K=$(gh run list -R "$GITHUB_REPOSITORY" --workflow paylas.yml --status $s --json databaseId -q length)
+            N=$((N+K))
+          done
+          echo "Calisan veya bekleyen: $N"
+          [ "$N" -gt 0 ] || gh workflow run paylas.yml -R "$GITHUB_REPOSITORY" --ref main -f kontrol=false -f ortam=hemen
