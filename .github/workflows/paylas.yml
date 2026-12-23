@@ -1,0 +1,54 @@
+name: Deneme reelsi paylas
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+  workflow_dispatch:
+    inputs:
+      kontrol:
+        description: 'Sadece baglantiyi kontrol et (hicbir sey yayinlanmaz)'
+        type: boolean
+        default: true
+      kontrol_id:
+        description: 'Istersen bir video numarasi: hazirlik denemesi yapar, yayinlamaz'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: paylas
+  cancel-in-progress: false
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/v/
+          sparse-checkout-cone-mode: false
+      - name: Calistir
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          SADECE_KONTROL: ${{ github.event_name == 'workflow_dispatch' && inputs.kontrol && '1' || '0' }}
+          KONTROL_ID: ${{ inputs.kontrol_id }}
+        run: python3 paylas.py
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          python3 - <<'P'
+          import json,os,subprocess
+          d=json.load(open('durum.json')) if os.path.exists('durum.json') else {}
+          lst=subprocess.run(['git','ls-files','v'],capture_output=True,text=True).stdout.split()
+          sil=[f'v/{k}.mp4' for k,v in d.items() if v.get('durum')=='yayinda' and f'v/{k}.mp4' in lst]
+          if sil: subprocess.run(['git','rm','-q','--cached','--sparse',*sil],check=True)
+          P
+          [ -f durum.json ] && git add durum.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='paylas' -c user.email='paylas@users.noreply.github.com' commit -qm 'durum guncellendi'
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1
+      - name: Hata varsa haber ver
+        if: always()
+        run: '[ ! -f HATA_VAR ]'

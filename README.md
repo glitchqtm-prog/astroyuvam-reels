@@ -1,2 +1,2 @@
 # astroyuvam-reels
-Astro Yuvam video yayin takvimi
+Astro Yuvam videolarının yayın takvimi. `plan.json` tarihleri, `durum.json` yayınlananları tutar.

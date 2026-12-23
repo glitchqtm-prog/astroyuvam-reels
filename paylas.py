@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Astro Yuvam - planlanan videolari Instagram'da deneme reelsi olarak yayinlar.
+Anahtar yalnizca GitHub gizli alanindan (IG_TOKEN) okunur, hicbir yere yazilmaz."""
+import json, os, sys, time, datetime as dt, urllib.request, urllib.parse, urllib.error
+
+API = os.environ.get('IG_API', 'https://graph.instagram.com/v26.0')
+TR = dt.timezone(dt.timedelta(hours=3))
+ONDEN = 25          # dakika: bu kadar icindeki yayina simdiden hazirlan
+GEC = 180           # dakika: bundan fazla gecikmis olan yayinlanmaz, 'atlandi' yazilir
+DENEME = 3
+TOKEN = os.environ.get('IG_TOKEN', '').strip()
+REPO = os.environ.get('GITHUB_REPOSITORY', '')
+BRANCH = os.environ.get('GITHUB_REF_NAME', 'main')
+
+def istek(yol, veri=None, get=None):
+    p = dict(get or {})
+    u = f'{API}/{yol}' + ('?' + urllib.parse.urlencode(p) if p else '')
+    d = urllib.parse.urlencode(veri).encode() if veri is not None else None
+    r = urllib.request.Request(u, data=d, headers={'Authorization': 'Bearer ' + TOKEN})
+    try:
+        with urllib.request.urlopen(r, timeout=90) as c:
+            return json.load(c)
+    except urllib.error.HTTPError as e:
+        g = e.read().decode('utf-8', 'replace').replace(TOKEN, '***')
+        raise RuntimeError(f'{e.code}: {g[:600]}') from None
+
+def oku(p, y):
+    try:
+        with open(p, encoding='utf-8') as f: return json.load(f)
+    except FileNotFoundError: return y
+
+def yaz(p, v):
+    with open(p, 'w', encoding='utf-8') as f: json.dump(v, f, ensure_ascii=False, indent=1)
+
+def zaman(x): return dt.datetime.fromisoformat(f"{x['tarih']}T{x['saat']}:00").replace(tzinfo=TR)
+
+_UID = None
+def uid():
+    global _UID
+    if not _UID: _UID = istek('me', get={'fields': 'user_id'})['user_id']
+    return _UID
+
+def hazirla(x):
+    v = {'media_type': 'REELS',
+         'video_url': f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/v/{x['id']}.mp4",
+         'caption': x['aciklama'],
+         'thumb_offset': str(x.get('kapak_ms', 0)),
+         'trial_params': json.dumps({'graduation_strategy': 'SS_PERFORMANCE'})}
+    if x.get('ai', True): v['is_ai_generated'] = 'true'
+    kap = istek(f'{uid()}/media', v)['id']
+    for _ in range(40):
+        s = istek(kap, get={'fields': 'status_code,status'})
+        if s.get('status_code') == 'FINISHED': return kap
+        if s.get('status_code') in ('ERROR', 'EXPIRED'): raise RuntimeError('video islenemedi: ' + str(s.get('status')))
+        time.sleep(15)
+    raise RuntimeError('video 10 dakikada hazir olmadi')
+
+def main():
+    deneme = os.environ.get('SADECE_KONTROL') == '1'
+    if not TOKEN: sys.exit('IG_TOKEN yok. GitHub ayarlarindan eklenmeli.')
+    if deneme:
+        b = istek('me', get={'fields': 'user_id,username,account_type'})
+        print('Bagli hesap:', b.get('username'), b.get('account_type'))
+        if b.get('username') != 'astroyuvam': sys.exit('Yanlis hesap bagli.')
+        k = istek(f'{uid()}/content_publishing_limit', get={'fields': 'quota_usage,config'})
+        print('Kota:', json.dumps(k.get('data')))
+        i = os.environ.get('KONTROL_ID', '').strip()
+        if i:
+            x = next(a for a in oku('plan.json', []) if a['id'] == i)
+            print('Hazirlik denemesi (yayinlanmaz):', hazirla(x))
+        return
+    plan, durum = oku('plan.json', []), oku('durum.json', {})
+    simdi = dt.datetime.now(TR); sirada = []
+    for x in plan:
+        d = durum.get(x['id'], {})
+        if d.get('durum') in ('yayinda', 'atlandi', 'supheli', 'iptal'): continue
+        fark = (zaman(x) - simdi).total_seconds() / 60
+        if fark < -GEC: durum[x['id']] = {**d, 'durum': 'atlandi', 'not': 'saati gecti'}; continue
+        if d.get('hata', 0) >= DENEME: continue
+        if fark <= ONDEN: sirada.append(x)
+    hata = False
+    for x in sorted(sirada, key=zaman)[:1]:
+        d = durum.setdefault(x['id'], {})
+        try:
+            kap = hazirla(x)
+            bekle = (zaman(x) - dt.datetime.now(TR)).total_seconds()
+            if bekle > 0: time.sleep(bekle)
+        except Exception as e:
+            d.update(hata=d.get('hata', 0) + 1, son_hata=str(e)[:500]); hata = True
+            print('HATA', x['ad'], e); yaz('durum.json', durum); continue
+        try:
+            m = istek(f'{uid()}/media_publish', {'creation_id': kap})['id']
+            d.update(durum='yayinda', media=m, zaman=dt.datetime.now(TR).isoformat(timespec='seconds'))
+            print('YAYINDA', x['ad'], m)
+            if os.path.exists(f"v/{x['id']}.mp4"): os.remove(f"v/{x['id']}.mp4")
+        except Exception as e:
+            # yayin istegi gitti ama cevap belirsizse ikinci kez yayinlamamak icin kapsayiciya bak
+            try: s = istek(kap, get={'fields': 'status_code'}).get('status_code')
+            except Exception: s = None
+            if s == 'PUBLISHED': d.update(durum='yayinda', not_='cevap gec geldi')
+            elif s in ('FINISHED', 'ERROR', 'EXPIRED'): d.update(hata=d.get('hata', 0) + 1, son_hata=str(e)[:500])
+            else: d.update(durum='supheli', son_hata=str(e)[:500])
+            hata = True; print('HATA', x['ad'], s, e)
+    yaz('durum.json', durum)
+    if hata: open('HATA_VAR', 'w').close()
+
+if __name__ == '__main__': main()
