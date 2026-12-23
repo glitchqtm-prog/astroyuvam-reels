@@ -5,7 +5,7 @@ import json, os, sys, time, datetime as dt, urllib.request, urllib.parse, urllib
 
 API = os.environ.get('IG_API', 'https://graph.instagram.com/v26.0')
 TR = dt.timezone(dt.timedelta(hours=3))
-ONDEN = 25          # dakika: bu kadar icindeki yayina simdiden hazirlan
+ONDEN = 55          # dakika: bu kadar icindeki yayina simdiden hazirlan
 GEC = 180           # dakika: bundan fazla gecikmis olan yayinlanmaz, 'atlandi' yazilir
 DENEME = 3
 TOKEN = os.environ.get('IG_TOKEN', '').strip()
