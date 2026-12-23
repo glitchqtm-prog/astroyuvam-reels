@@ -57,7 +57,9 @@ def hazirla(x):
 
 def main():
     deneme = os.environ.get('SADECE_KONTROL') == '1'
-    if not TOKEN: sys.exit('IG_TOKEN yok. GitHub ayarlarindan eklenmeli.')
+    if not TOKEN:
+        print('IG_TOKEN henuz eklenmemis, bekleniyor.')
+        sys.exit(1 if deneme else 0)
     if deneme:
         b = istek('me', get={'fields': 'user_id,username,account_type'})
         print('Bagli hesap:', b.get('username'), b.get('account_type'))
