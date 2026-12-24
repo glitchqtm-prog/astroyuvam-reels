@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Astro Yuvam - planlanan videolari Instagram'da deneme reelsi olarak yayinlar.
+"""Astro Yuvam - planlanan videolari Instagram'da yayinlar (varsayilan deneme reelsi; plan.json'da deneme:false olan normal Reels).
 Anahtar yalnizca GitHub gizli alanindan (IG_TOKEN) okunur, hicbir yere yazilmaz."""
 import json, os, sys, time, datetime as dt, urllib.request, urllib.parse, urllib.error
 
@@ -44,8 +44,11 @@ def hazirla(x):
     v = {'media_type': 'REELS',
          'video_url': f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/v/{x['id']}.mp4",
          'caption': x['aciklama'],
-         'thumb_offset': str(x.get('kapak_ms', 0)),
-         'trial_params': json.dumps({'graduation_strategy': 'SS_PERFORMANCE'})}
+         }
+    if x.get('deneme', True): v['trial_params'] = json.dumps({'graduation_strategy': 'SS_PERFORMANCE'})
+    else: v['share_to_feed'] = 'true'          # normal Reels: takipciler de gorur
+    if x.get('kapak'): v['cover_url'] = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{x['kapak']}"
+    else: v['thumb_offset'] = str(x.get('kapak_ms', 0))
     if x.get('ai', True): v['is_ai_generated'] = 'true'
     kap = istek(f'{uid()}/media', v)['id']
     for _ in range(40):
