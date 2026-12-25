@@ -9,6 +9,7 @@ PAY = 8                         # makinenin acilmasi icin pay
 def sec(plan, durum, simdi):
     kalan = []
     for x in plan:
+        if x.get('onay') is False: continue
         d = durum.get(x['id'], {})
         if d.get('durum') in ('yayinda', 'atlandi', 'supheli', 'iptal') or d.get('hata', 0) >= DENEME: continue
         kalan.append(((zaman(x) - simdi).total_seconds() / 60, d.get('hata', 0)))

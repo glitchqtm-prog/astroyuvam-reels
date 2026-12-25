@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Astro Yuvam - planlanan videolari Instagram'da yayinlar (varsayilan deneme reelsi; plan.json'da deneme:false olan normal Reels).
+"""Astro Yuvam - planlanan videolari ve kaydirmali gonderileri (tur: "kaydirma", gorseller g/<id>/) Instagram'da yayinlar (varsayilan deneme reelsi; plan.json'da deneme:false olan normal Reels).
 Anahtar yalnizca GitHub gizli alanindan (IG_TOKEN) okunur, hicbir yere yazilmaz."""
 import json, os, sys, time, datetime as dt, urllib.request, urllib.parse, urllib.error
 
@@ -40,7 +40,29 @@ def uid():
     if not _UID: _UID = istek('me', get={'fields': 'user_id'})['user_id']
     return _UID
 
+def bekle_hazir(kap, tur=40, ara=15):
+    for _ in range(tur):
+        s = istek(kap, get={'fields': 'status_code,status'})
+        if s.get('status_code') == 'FINISHED': return kap
+        if s.get('status_code') in ('ERROR', 'EXPIRED'): raise RuntimeError('islenemedi: ' + str(s.get('status')))
+        time.sleep(ara)
+    raise RuntimeError('10 dakikada hazir olmadi')
+
+def slaytlar(x):
+    """Kaydirmali gonderinin gorselleri: g/<id>/01.jpg, 02.jpg ... (2-20 adet, JPEG)."""
+    f = sorted(a for a in os.listdir(f"g/{x['id']}") if a.endswith('.jpg'))
+    if not 2 <= len(f) <= 20: raise RuntimeError(f'slayt sayisi uygun degil: {len(f)}')
+    return f
+
+def hazirla_kaydirma(x):
+    kok = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/g/{x['id']}"
+    cocuk = [istek(f'{uid()}/media', {'image_url': f'{kok}/{a}', 'is_carousel_item': 'true'})['id'] for a in slaytlar(x)]
+    for c in cocuk: bekle_hazir(c, 60, 5)
+    kap = istek(f'{uid()}/media', {'media_type': 'CAROUSEL', 'children': ','.join(cocuk), 'caption': x['aciklama']})['id']
+    return bekle_hazir(kap, 60, 5)
+
 def hazirla(x):
+    if x.get('tur') == 'kaydirma': return hazirla_kaydirma(x)
     v = {'media_type': 'REELS',
          'video_url': f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/v/{x['id']}.mp4",
          'caption': x['aciklama'],
@@ -50,13 +72,7 @@ def hazirla(x):
     if x.get('kapak'): v['cover_url'] = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{x['kapak']}"
     else: v['thumb_offset'] = str(x.get('kapak_ms', 0))
     if x.get('ai', True): v['is_ai_generated'] = 'true'
-    kap = istek(f'{uid()}/media', v)['id']
-    for _ in range(40):
-        s = istek(kap, get={'fields': 'status_code,status'})
-        if s.get('status_code') == 'FINISHED': return kap
-        if s.get('status_code') in ('ERROR', 'EXPIRED'): raise RuntimeError('video islenemedi: ' + str(s.get('status')))
-        time.sleep(15)
-    raise RuntimeError('video 10 dakikada hazir olmadi')
+    return bekle_hazir(istek(f'{uid()}/media', v)['id'])
 
 def main():
     deneme = os.environ.get('SADECE_KONTROL') == '1'
@@ -77,6 +93,7 @@ def main():
     plan, durum = oku('plan.json', []), oku('durum.json', {})
     simdi = dt.datetime.now(TR); sirada = []
     for x in plan:
+        if x.get('onay') is False: continue        # Umit'in onayi bekleniyor, yayinlanmaz
         d = durum.get(x['id'], {})
         if d.get('durum') in ('yayinda', 'atlandi', 'supheli', 'iptal'): continue
         fark = (zaman(x) - simdi).total_seconds() / 60
