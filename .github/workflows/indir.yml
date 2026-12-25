@@ -1,0 +1,19 @@
+name: Kendi videolarimizi incelemeye al (yalnizca okur)
+on:
+  workflow_dispatch:
+    inputs:
+      idler: { description: 'Gonderi numaralari (bosluklu)', required: true }
+permissions: { contents: write }
+jobs:
+  al:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/", sparse-checkout-cone-mode: false }
+      - env: { IG_TOKEN: '${{ secrets.IG_TOKEN }}', IDLER: '${{ inputs.idler }}' }
+        run: python3 indir.py
+      - run: |
+          mkdir /tmp/d && cp -r inceleme /tmp/d/ && cd /tmp/d && git init -q -b inceleme && git add -A
+          git -c user.name=olcum -c user.email=olcum@users.noreply.github.com commit -qm inceleme
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" inceleme
