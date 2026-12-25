@@ -1,0 +1,29 @@
+name: Yorumlari oku (yalnizca okur, sifreli)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/v/
+            !/g/
+          sparse-checkout-cone-mode: false
+      - name: Oku ve sifrele
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          python3 yorum_oku.py
+          openssl cms -encrypt -aes256 -binary -outform DER -in /tmp/yorum.json -out yorum.enc arac/acik.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yorum
+          path: yorum.enc
+          retention-days: 1
