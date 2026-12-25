@@ -1,0 +1,33 @@
+name: Instagram olcumu (yalnizca okur)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 20 * * *'   # her gun 23:41 Turkiye
+permissions:
+  contents: write
+concurrency:
+  group: olcum
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/v/
+          sparse-checkout-cone-mode: false
+      - name: Oku
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 olc.py
+      - name: Kaydet
+        run: |
+          git add olcum.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='olcum' -c user.email='olcum@users.noreply.github.com' commit -qm 'olcum guncellendi'
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; sleep 3; done
+          exit 1
