@@ -9,19 +9,21 @@ ONDEN = 55          # dakika: bu kadar icindeki yayina simdiden hazirlan
 GEC = 180           # dakika: bundan fazla gecikmis olan yayinlanmaz, 'atlandi' yazilir
 DENEME = 3
 TOKEN = os.environ.get('IG_TOKEN', '').strip()
+FB_API = os.environ.get('FB_API', 'https://graph.facebook.com/v26.0')
+FB_TOKEN = os.environ.get('FB_TOKEN', '').strip()   # yalnizca muzikli Reels icin (Instagram Audio API, Facebook ile giris ister)
 REPO = os.environ.get('GITHUB_REPOSITORY', '')
 BRANCH = os.environ.get('GITHUB_REF_NAME', 'main')
 
-def istek(yol, veri=None, get=None):
-    p = dict(get or {})
-    u = f'{API}/{yol}' + ('?' + urllib.parse.urlencode(p) if p else '')
+def istek(yol, veri=None, get=None, fb=False):
+    p = dict(get or {}); tok = FB_TOKEN if fb else TOKEN
+    u = f'{FB_API if fb else API}/{yol}' + ('?' + urllib.parse.urlencode(p) if p else '')
     d = urllib.parse.urlencode(veri).encode() if veri is not None else None
-    r = urllib.request.Request(u, data=d, headers={'Authorization': 'Bearer ' + TOKEN})
+    r = urllib.request.Request(u, data=d, headers={'Authorization': 'Bearer ' + tok})
     try:
         with urllib.request.urlopen(r, timeout=90) as c:
             return json.load(c)
     except urllib.error.HTTPError as e:
-        g = e.read().decode('utf-8', 'replace').replace(TOKEN, '***')
+        g = e.read().decode('utf-8', 'replace').replace(tok or '\0', '***')
         raise RuntimeError(f'{e.code}: {g[:600]}') from None
 
 def oku(p, y):
@@ -40,9 +42,21 @@ def uid():
     if not _UID: _UID = istek('me', get={'fields': 'user_id'})['user_id']
     return _UID
 
-def bekle_hazir(kap, tur=40, ara=15):
+_FBU = None
+def fb_uid():
+    """Facebook anahtarinin gordugu sayfalar icinden yalniz astroyuvam'i secer."""
+    global _FBU
+    if not _FBU:
+        if not FB_TOKEN: raise RuntimeError('muzikli Reels icin FB_TOKEN gerekli')
+        for s in istek('me/accounts', get={'fields': 'instagram_business_account{id,username}', 'limit': 100}, fb=True).get('data', []):
+            i = s.get('instagram_business_account') or {}
+            if i.get('username') == 'astroyuvam': _FBU = i['id']
+        if not _FBU: raise RuntimeError('Facebook anahtari astroyuvam hesabini gormuyor')
+    return _FBU
+
+def bekle_hazir(kap, tur=40, ara=15, fb=False):
     for _ in range(tur):
-        s = istek(kap, get={'fields': 'status_code,status'})
+        s = istek(kap, get={'fields': 'status_code,status'}, fb=fb)
         if s.get('status_code') == 'FINISHED': return kap
         if s.get('status_code') in ('ERROR', 'EXPIRED'): raise RuntimeError('islenemedi: ' + str(s.get('status')))
         time.sleep(ara)
@@ -72,7 +86,12 @@ def hazirla(x):
     if x.get('kapak'): v['cover_url'] = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{x['kapak']}"
     else: v['thumb_offset'] = str(x.get('kapak_ms', 0))
     if x.get('ai', True): v['is_ai_generated'] = 'true'
-    return bekle_hazir(istek(f'{uid()}/media', v)['id'])
+    fb = bool(x.get('muzik'))
+    if fb:                                       # Instagram'in kendi kutuphanesinden parca; anlatimin altinda kalir
+        m = x['muzik']; ses, vid = int(m.get('ses', 12)), int(m.get('video', 100))
+        if not (str(m['id']).isdigit() and 1 <= ses <= 40 and 60 <= vid <= 100): raise RuntimeError('muzik ayari uygun degil')
+        v['audio_configuration'] = json.dumps({'audio_id': str(m['id']), 'audio_volume': ses, 'video_volume': vid})
+    return bekle_hazir(istek(f'{fb_uid() if fb else uid()}/media', v, fb=fb)['id'], fb=fb)
 
 def main():
     deneme = os.environ.get('SADECE_KONTROL') == '1'
@@ -111,13 +130,13 @@ def main():
             d.update(hata=d.get('hata', 0) + 1, son_hata=str(e)[:500]); hata = True
             print('HATA', x['ad'], e); yaz('durum.json', durum); continue
         try:
-            m = istek(f'{uid()}/media_publish', {'creation_id': kap})['id']
+            f = bool(x.get('muzik')); m = istek(f'{fb_uid() if f else uid()}/media_publish', {'creation_id': kap}, fb=f)['id']
             d.update(durum='yayinda', media=m, zaman=dt.datetime.now(TR).isoformat(timespec='seconds'))
             print('YAYINDA', x['ad'], m)
             if os.path.exists(f"v/{x['id']}.mp4"): os.remove(f"v/{x['id']}.mp4")
         except Exception as e:
             # yayin istegi gitti ama cevap belirsizse ikinci kez yayinlamamak icin kapsayiciya bak
-            try: s = istek(kap, get={'fields': 'status_code'}).get('status_code')
+            try: s = istek(kap, get={'fields': 'status_code'}, fb=bool(x.get('muzik'))).get('status_code')
             except Exception: s = None
             if s == 'PUBLISHED': d.update(durum='yayinda', not_='cevap gec geldi')
             elif s in ('FINISHED', 'ERROR', 'EXPIRED'): d.update(hata=d.get('hata', 0) + 1, son_hata=str(e)[:500])

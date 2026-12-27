@@ -37,6 +37,7 @@ jobs:
       - name: Calistir
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
           SADECE_KONTROL: ${{ inputs.kontrol && '1' || '0' }}
           KONTROL_ID: ${{ inputs.kontrol_id }}
         run: python3 paylas.py

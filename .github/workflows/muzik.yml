@@ -1,0 +1,19 @@
+name: Instagram muzik ara (yalnizca okur)
+on:
+  workflow_dispatch:
+    inputs:
+      sorgu: { description: 'Aranacak sozler, | ile ayir. Bos: one cikanlar', default: '' }
+permissions: { contents: write }
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/", sparse-checkout-cone-mode: false }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null
+      - env: { FB_TOKEN: '${{ secrets.FB_TOKEN }}', SORGU: '${{ inputs.sorgu }}' }
+        run: python3 muzik.py
+      - run: |
+          git add muzik.json && git -c user.name=muzik -c user.email=muzik@users.noreply.github.com commit -qm 'muzik listesi' || exit 0
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; done; exit 1
