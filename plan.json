@@ -74,12 +74,18 @@
   "id": "1229-2037-nadir1",
   "tarih": "2026-12-29",
   "saat": "20:37",
-  "ad": "En nadir burc (kalabalik, normal Reels) - MUZIK BEKLIYOR: FB_TOKEN gelince muzik alani eklenip onay true yapilacak",
+  "ad": "En nadir burc (kalabalik, normal Reels)",
   "aciklama": "son 25 yılda türkiye'de doğan 30 milyon bebeği gün gün burçlarına ayırdık. en nadiri neredeyse her yıl aynı burç çıkıyo 😅\n\nsayılar tüik doğum verilerinden hesaplandı, aylık sayılar günlere paylaştırıldı",
   "kapak": "v/1229-2037-nadir1.jpg",
   "ai": true,
   "deneme": false,
-  "onay": false
+  "onay": true,
+  "muzik": {
+   "id": "1281015777437566",
+   "ad": "It's A Mystery - Neon Avenue",
+   "ses": 22,
+   "video": 100
+  }
  },
  {
   "id": "1230-2121-hikaye",
