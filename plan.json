@@ -64,6 +64,13 @@
   "aciklama": "yılbaşı gecesi her evde biri maytap gibi parlar, biri de köşede kar küresi gibi sessiz durur 🎆\nevdekileri bulunca onlara da gönder\n\n#burçlar #yılbaşı"
  },
  {
+  "id": "1229-1232-hikaye",
+  "tarih": "2026-12-29",
+  "saat": "12:32",
+  "ad": "Hikaye: 12 burç anneden 12 mesaj",
+  "tur": "hikaye"
+ },
+ {
   "id": "1229-2037-nadir1",
   "tarih": "2026-12-29",
   "saat": "20:37",
@@ -73,5 +80,40 @@
   "ai": true,
   "deneme": false,
   "onay": false
+ },
+ {
+  "id": "1230-2121-hikaye",
+  "tarih": "2026-12-30",
+  "saat": "21:21",
+  "ad": "Hikaye: 2027'ye en güzel haberle başlayacak burçlar",
+  "tur": "hikaye"
+ },
+ {
+  "id": "0101-2058-hikaye",
+  "tarih": "2027-01-01",
+  "saat": "20:58",
+  "ad": "Hikaye: 2027'de birbirine çok iyi gelecek ikililer",
+  "tur": "hikaye"
+ },
+ {
+  "id": "0102-2103-hikaye",
+  "tarih": "2027-01-02",
+  "saat": "21:03",
+  "ad": "Hikaye: Böyle birini bulmadan evlenme",
+  "tur": "hikaye"
+ },
+ {
+  "id": "0103-1252-hikaye",
+  "tarih": "2027-01-03",
+  "saat": "12:52",
+  "ad": "Hikaye: Burcunun 3 hâli",
+  "tur": "hikaye"
+ },
+ {
+  "id": "0104-2054-hikaye",
+  "tarih": "2027-01-04",
+  "saat": "20:54",
+  "ad": "Hikaye: Hayatında bir Oğlak varsa",
+  "tur": "hikaye"
  }
 ]
