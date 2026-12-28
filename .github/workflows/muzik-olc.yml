@@ -1,0 +1,16 @@
+name: Aday muzikleri olc (yalnizca okur)
+on:
+  workflow_dispatch:
+    inputs:
+      idler: { description: 'Parca numaralari, virgulle', required: true }
+permissions: { contents: read }
+jobs:
+  olc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/", sparse-checkout-cone-mode: false }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null; pip -q install faster-whisper librosa
+      - env: { FB_TOKEN: '${{ secrets.FB_TOKEN }}', IDLER: '${{ inputs.idler }}' }
+        run: python3 muzik_olc.py
