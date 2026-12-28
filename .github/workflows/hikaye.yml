@@ -1,0 +1,33 @@
+name: Yeni gonderiyi hikayeye koy
+# Gonderi yayinlaninca paylas.yml baslatir; zamanli calisma yedektir.
+on:
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: 'Yalniz dene: gorseli cizer, hikayeyi hazirlar, YAYINLAMAZ'
+        type: boolean
+        default: true
+  schedule:
+    - cron: '7,37 6-20 * * *'
+permissions: { contents: write }
+concurrency: { group: hikaye }
+jobs:
+  hikaye:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { IG_TOKEN: '${{ secrets.IG_TOKEN }}', DENEME: "${{ inputs.deneme && '1' || '0' }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/\n!/g/", sparse-checkout-cone-mode: false }
+      - run: pip install -q pillow --break-system-packages || pip install -q pillow
+      - run: python3 hikaye.py hazirla
+      - run: |
+          git add -A h && git diff --cached --quiet && exit 0
+          git -c user.name=hikaye -c user.email=hikaye@users.noreply.github.com commit -qm 'hikaye gorseli'
+          for i in 1 2 3 4; do git push -q && sleep 6 && exit 0; git pull -q --rebase; done; exit 1
+      - run: python3 hikaye.py yayinla ${{ inputs.deneme && '--deneme' || '' }}
+      - if: always()
+        run: |
+          git add hikaye.json 2>/dev/null && ! git diff --cached --quiet || exit 0
+          git -c user.name=hikaye -c user.email=hikaye@users.noreply.github.com commit -qm 'hikaye kaydi'
+          for i in 1 2 3 4; do git push -q && exit 0; git pull -q --rebase; done; exit 1

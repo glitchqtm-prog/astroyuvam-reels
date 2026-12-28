@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Astro Yuvam - planlanan videolari ve kaydirmali gonderileri (tur: "kaydirma", gorseller g/<id>/) Instagram'da yayinlar (varsayilan deneme reelsi; plan.json'da deneme:false olan normal Reels).
 Anahtar yalnizca GitHub gizli alanindan (IG_TOKEN) okunur, hicbir yere yazilmaz."""
-import json, os, sys, time, datetime as dt, urllib.request, urllib.parse, urllib.error
+import json, os, subprocess, sys, time, datetime as dt, urllib.request, urllib.parse, urllib.error
 
 API = os.environ.get('IG_API', 'https://graph.instagram.com/v26.0')
 TR = dt.timezone(dt.timedelta(hours=3))
@@ -93,6 +93,11 @@ def hazirla(x):
         v['audio_configuration'] = json.dumps({'audio_id': str(m['id']), 'audio_volume': ses, 'video_volume': vid})
     return bekle_hazir(istek(f'{fb_uid() if fb else uid()}/media', v, fb=fb)['id'], fb=fb)
 
+def hikaye_baslat():
+    """Yeni gonderinin kapagini hikayeye koyan isi baslatir. Basaramazsa yayini bozmaz; zamanli is yine bakar."""
+    r = subprocess.run(['gh', 'workflow', 'run', 'hikaye.yml', '-R', REPO, '--ref', BRANCH, '-f', 'deneme=false'], capture_output=True, text=True)
+    print('hikaye isi', 'basladi' if r.returncode == 0 else 'baslamadi: ' + r.stderr[:200]); return r.returncode == 0
+
 def main():
     deneme = os.environ.get('SADECE_KONTROL') == '1'
     if not TOKEN:
@@ -122,6 +127,12 @@ def main():
     hata = False
     for x in sorted(sirada, key=zaman)[:1]:
         d = durum.setdefault(x['id'], {})
+        if x.get('tur') == 'hikaye':               # gonderi site takviminden cikiyor; biz yalniz hikayesini koyariz
+            bekle = (zaman(x) - dt.datetime.now(TR)).total_seconds()
+            if bekle > 0: time.sleep(bekle)
+            if hikaye_baslat(): d.update(durum='yayinda', zaman=dt.datetime.now(TR).isoformat(timespec='seconds'))
+            else: d.update(hata=d.get('hata', 0) + 1, son_hata='hikaye isi baslamadi'); hata = True
+            continue
         try:
             kap = hazirla(x)
             bekle = (zaman(x) - dt.datetime.now(TR)).total_seconds()
@@ -133,6 +144,7 @@ def main():
             f = bool(x.get('muzik')); m = istek(f'{fb_uid() if f else uid()}/media_publish', {'creation_id': kap}, fb=f)['id']
             d.update(durum='yayinda', media=m, zaman=dt.datetime.now(TR).isoformat(timespec='seconds'))
             print('YAYINDA', x['ad'], m)
+            if x.get('tur') == 'kaydirma': hikaye_baslat()
             if os.path.exists(f"v/{x['id']}.mp4"): os.remove(f"v/{x['id']}.mp4")
         except Exception as e:
             # yayin istegi gitti ama cevap belirsizse ikinci kez yayinlamamak icin kapsayiciya bak
