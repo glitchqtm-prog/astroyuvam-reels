@@ -1,0 +1,12 @@
+name: Aktif hikayeleri say (yalnizca okur)
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/\n!/g/", sparse-checkout-cone-mode: false }
+      - env: { IG_TOKEN: '${{ secrets.IG_TOKEN }}' }
+        run: python3 hikaye_liste.py
