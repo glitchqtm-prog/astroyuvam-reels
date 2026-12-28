@@ -19,6 +19,6 @@ for q in [a.strip() for a in os.environ.get('SORGU', '').split('|')] or ['']:
     g = {'audio_type': 'music', 'user_id': paylas.fb_uid()}
     if q: g['search_query'] = q
     sonuc[q or 'one cikanlar'] = [{'id': str(a.get('audio_id') or a.get('id')), 'ad': a.get('title'), 'sanatci': a.get('display_artist'), 'ms': a.get('duration_in_ms'), 'guc': guc(a.get('download_url'))}
-        for a in paylas.istek('ig_audio', get=g, fb=True).get('data', [])[:15]]
+        for a in paylas.istek('ig_audio', get=g, fb=True).get('audio', [])[:15]]
 paylas.yaz('muzik.json', sonuc)
 for q, l in sonuc.items(): print(q, len(l), [(a['ad'], a['sanatci']) for a in l[:8]])
