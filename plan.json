@@ -71,6 +71,23 @@
   "tur": "hikaye"
  },
  {
+  "id": "1229-1337-uzunyas",
+  "tarih": "2026-12-29",
+  "saat": "13:37",
+  "ad": "100 yasini en cok goren burc (fener, deneme Reels)",
+  "aciklama": "752 bin insanın doğduğu ve öldüğü günü burcuna ayırdık. 80'e baktık, 90'a baktık, 100'e baktık, hep aynı burç önde çıktı 🍉\n\nsayım 1850-1910 doğumlu tanınmış insanlardan, kendi hesabımız",
+  "kapak": "v/1229-1337-uzunyas.jpg",
+  "ai": true,
+  "deneme": true,
+  "onay": true,
+  "muzik": {
+   "id": "1540755600953104",
+   "ad": "Stardust (Instrumental) - Giulio Cercato",
+   "ses": 20,
+   "video": 100
+  }
+ },
+ {
   "id": "1229-2037-nadir1",
   "tarih": "2026-12-29",
   "saat": "10:57",
