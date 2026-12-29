@@ -1,0 +1,16 @@
+name: Zayif Reels sil (elle)
+on:
+  workflow_dispatch:
+    inputs:
+      idler: { description: 'Medya numaralari, virgulle', required: true }
+      sil: { description: 'evet yazilmazsa yalniz listeler', default: 'hayir' }
+permissions: { contents: read }
+jobs:
+  sil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/\n!/g/", sparse-checkout-cone-mode: false }
+      - env: { IG_TOKEN: '${{ secrets.IG_TOKEN }}', FB_TOKEN: '${{ secrets.FB_TOKEN }}', IDLER: '${{ inputs.idler }}', SIL: '${{ inputs.sil }}' }
+        run: python3 sil.py
