@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Siradaki yayina kadar hangi bekleme ortaminin kullanilacagini yazar."""
 import datetime as dt
-from paylas import oku, zaman, TR, ONDEN, GEC, DENEME
+from paylas import zayif, oku, zaman, TR, ONDEN, GEC, DENEME
 
 ORTAM = (360, 120, 45, 15)      # GitHub'daki bekle-N ortamlari (dakika)
 PAY = 8                         # makinenin acilmasi icin pay
@@ -9,7 +9,7 @@ PAY = 8                         # makinenin acilmasi icin pay
 def sec(plan, durum, simdi):
     kalan = []
     for x in plan:
-        if x.get('onay') is False: continue
+        if x.get('onay') is False or zayif(x): continue
         d = durum.get(x['id'], {})
         if d.get('durum') in ('yayinda', 'atlandi', 'supheli', 'iptal') or d.get('hata', 0) >= DENEME: continue
         kalan.append(((zaman(x) - simdi).total_seconds() / 60, d.get('hata', 0)))

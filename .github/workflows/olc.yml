@@ -26,6 +26,7 @@ jobs:
         run: python3 olc.py
       - name: Kaydet
         run: |
+          git config user.name astroyuvam-is; git config user.email is@users.noreply.github.com
           git add olcum.json
           git diff --cached --quiet && exit 0
           git -c user.name='olcum' -c user.email='olcum@users.noreply.github.com' commit -qm 'olcum guncellendi'

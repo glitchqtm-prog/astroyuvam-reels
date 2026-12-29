@@ -22,6 +22,7 @@ jobs:
       - run: pip install -q pillow --break-system-packages || pip install -q pillow
       - run: python3 hikaye.py hazirla
       - run: |
+          git config user.name astroyuvam-is; git config user.email is@users.noreply.github.com
           git add -A h && git diff --cached --quiet && exit 0
           git -c user.name=hikaye -c user.email=hikaye@users.noreply.github.com commit -qm 'hikaye gorseli'
           for i in 1 2 3 4; do git push -q && sleep 6 && exit 0; git pull -q --rebase; done; exit 1

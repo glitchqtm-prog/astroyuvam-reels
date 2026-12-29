@@ -15,5 +15,6 @@ jobs:
       - env: { FB_TOKEN: '${{ secrets.FB_TOKEN }}', SORGU: '${{ inputs.sorgu }}' }
         run: python3 muzik.py
       - run: |
+          git config user.name astroyuvam-is; git config user.email is@users.noreply.github.com
           git add muzik.json && git -c user.name=muzik -c user.email=muzik@users.noreply.github.com commit -qm 'muzik listesi' || exit 0
           for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; done; exit 1

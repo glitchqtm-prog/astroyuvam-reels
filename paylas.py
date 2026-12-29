@@ -98,6 +98,12 @@ def hikaye_baslat():
     r = subprocess.run(['gh', 'workflow', 'run', 'hikaye.yml', '-R', REPO, '--ref', BRANCH, '-f', 'deneme=false'], capture_output=True, text=True)
     print('hikaye isi', 'basladi' if r.returncode == 0 else 'baslamadi: ' + r.stderr[:200]); return r.returncode == 0
 
+def zayif(x):
+    """29.12.2026 onlemi: talebi olculmemis Reels yayina giremez. plan.json'da 'talep': [en az 3 olcum: baglanti/hesap + izlenme],
+    'en_yuksek': en az 500000 olmali (konu-secimi.md kapisi)."""
+    if x.get('tur') in ('hikaye', 'kaydirma') or x['tarih'] < '2026-12-30': return False
+    return len(x.get('talep') or []) < 3 or int(x.get('en_yuksek') or 0) < 500000
+
 def main():
     deneme = os.environ.get('SADECE_KONTROL') == '1'
     if not TOKEN:
@@ -118,6 +124,7 @@ def main():
     simdi = dt.datetime.now(TR); sirada = []
     for x in plan:
         if x.get('onay') is False: continue        # Umit'in onayi bekleniyor, yayinlanmaz
+        if zayif(x): print('OLCUSUZ KONU, yayinlanmaz:', x['id']); continue
         d = durum.get(x['id'], {})
         if d.get('durum') in ('yayinda', 'atlandi', 'supheli', 'iptal'): continue
         fark = (zaman(x) - simdi).total_seconds() / 60

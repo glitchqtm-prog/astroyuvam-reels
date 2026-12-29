@@ -45,6 +45,7 @@ jobs:
       - name: Durumu kaydet
         if: ${{ !cancelled() && !inputs.kontrol }}
         run: |
+          git config user.name astroyuvam-is; git config user.email is@users.noreply.github.com
           python3 - <<'P'
           import json,os,subprocess
           d=json.load(open('durum.json')) if os.path.exists('durum.json') else {}
