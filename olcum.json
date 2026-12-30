@@ -1,23 +1,14 @@
 {
- "zaman": "2026-12-30T19:23+03:00",
+ "zaman": "2026-12-31T01:40+03:00",
  "hesap": {
   "user_id": "17841437634193523",
   "username": "astroyuvam",
-  "followers_count": 74659,
+  "followers_count": 74650,
   "follows_count": 0,
-  "media_count": 63,
+  "media_count": 64,
   "id": "29184367907932813"
  },
  "gunler": [
-  {
-   "gun": "2026-12-01",
-   "FOLLOWER": 150,
-   "NON_FOLLOWER": 91,
-   "reach": 27357,
-   "views": 37473,
-   "profile_views": 427,
-   "total_interactions": 2773
-  },
   {
    "gun": "2026-12-02",
    "FOLLOWER": 144,
@@ -230,7 +221,7 @@
    "FOLLOWER": 105,
    "NON_FOLLOWER": 114,
    "reach": 100912,
-   "views": 212880,
+   "views": 212881,
    "profile_views": 633,
    "total_interactions": 4277
   },
@@ -257,23 +248,28 @@
    "FOLLOWER": 40,
    "NON_FOLLOWER": 110,
    "reach": 13927,
-   "views": 28577,
+   "views": 28579,
    "profile_views": 159,
    "total_interactions": 783
   },
   {
    "gun": "2026-12-29",
+   "FOLLOWER": 355,
+   "NON_FOLLOWER": 103,
    "reach": 570664,
-   "views": 834780,
+   "views": 834792,
    "profile_views": 1012,
    "total_interactions": 58292
   },
   {
    "gun": "2026-12-30",
-   "reach": 48402,
-   "views": 66990,
-   "profile_views": 106,
-   "total_interactions": 4037
+   "reach": 83731,
+   "views": 123354,
+   "profile_views": 246,
+   "total_interactions": 6287
+  },
+  {
+   "gun": "2026-12-31"
   }
  ],
  "takipci_gunluk": {
@@ -282,10 +278,6 @@
     "name": "follower_count",
     "period": "day",
     "values": [
-     {
-      "value": 150,
-      "end_time": "2026-12-01T08:00:00+0000"
-     },
      {
       "value": 144,
       "end_time": "2026-12-02T08:00:00+0000"
@@ -395,7 +387,7 @@
       "end_time": "2026-12-28T08:00:00+0000"
      },
      {
-      "value": 0,
+      "value": 355,
       "end_time": "2026-12-29T08:00:00+0000"
      },
      {
@@ -411,19 +403,35 @@
  },
  "gonderiler": [
   {
+   "id": "18667995532023614",
+   "tarih": "2026-12-30T18:16:02+0000",
+   "tur": "FEED",
+   "bicim": "CAROUSEL_ALBUM",
+   "bas": "başak sonuncu çıktı ama okumadan kızmasın, asıl büyük haberi yaza kalm",
+   "begeni": 165,
+   "yorum": 1,
+   "adres": "https://www.instagram.com/p/DhlRoITkToN/",
+   "reach": 12172,
+   "views": 22304,
+   "saved": 75,
+   "shares": 24,
+   "follows": 1,
+   "profile_visits": 29
+  },
+  {
    "id": "18617109361070755",
    "tarih": "2026-12-30T13:17:02+0000",
    "tur": "REELS",
    "bicim": "VIDEO",
    "bas": "güzellik gezegeni venüs'ün iki burcu var, podyumda birbirlerinden bu k",
-   "begeni": 30,
+   "begeni": 37,
    "yorum": 0,
    "adres": "https://www.instagram.com/reel/DhktEdbPA7c/",
-   "reach": 1314,
-   "views": 1935,
-   "saved": 7,
-   "shares": 10,
-   "ig_reels_avg_watch_time": 11133
+   "reach": 1910,
+   "views": 2746,
+   "saved": 9,
+   "shares": 13,
+   "ig_reels_avg_watch_time": 12255
   },
   {
    "id": "18112910042258529",
@@ -431,13 +439,13 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "evinizde kaç yay var, biz de merak ettik 😄  TÜİK’in 2001-2025 doğum sa",
-   "begeni": 75,
-   "yorum": 0,
+   "begeni": 85,
+   "yorum": 1,
    "adres": "https://www.instagram.com/p/Dhip6SzFz6X/",
-   "reach": 4053,
-   "views": 8966,
-   "saved": 33,
-   "shares": 41,
+   "reach": 4532,
+   "views": 9798,
+   "saved": 39,
+   "shares": 49,
    "follows": 0,
    "profile_visits": 16
   },
@@ -450,11 +458,11 @@
    "begeni": 1,
    "yorum": 0,
    "adres": "https://www.instagram.com/reel/Dhh1_MTBe4p/",
-   "reach": 179,
-   "views": 201,
+   "reach": 184,
+   "views": 207,
    "saved": 0,
    "shares": 2,
-   "ig_reels_avg_watch_time": 8235
+   "ig_reels_avg_watch_time": 8107
   },
   {
    "id": "18172136023490493",
@@ -462,14 +470,14 @@
    "tur": "REELS",
    "bicim": "VIDEO",
    "bas": "son 25 yılda türkiye'de doğan 30 milyon bebeği gün gün burçlarına ayır",
-   "begeni": 19163,
-   "yorum": 1021,
+   "begeni": 19695,
+   "yorum": 1049,
    "adres": "https://www.instagram.com/reel/DhhjlZeJHHx/",
-   "reach": 606112,
-   "views": 874539,
-   "saved": 4537,
-   "shares": 34211,
-   "ig_reels_avg_watch_time": 19577
+   "reach": 620894,
+   "views": 902987,
+   "saved": 4696,
+   "shares": 35234,
+   "ig_reels_avg_watch_time": 19536
   },
   {
    "id": "18665121436047853",
@@ -477,15 +485,15 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "yılbaşı gecesi her evde biri maytap gibi parlar, biri de köşede kar kü",
-   "begeni": 188,
+   "begeni": 196,
    "yorum": 2,
    "adres": "https://www.instagram.com/p/DhgACAaFEmm/",
-   "reach": 7041,
-   "views": 15346,
-   "saved": 65,
-   "shares": 241,
-   "follows": 3,
-   "profile_visits": 29
+   "reach": 7274,
+   "views": 15867,
+   "saved": 66,
+   "shares": 260,
+   "follows": 4,
+   "profile_visits": 30
   },
   {
    "id": "17986039101174284",
@@ -493,13 +501,13 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "eşin hangi sayfada çıktı, ruh ikizi mi zor aşk mı? ona da gönder 😌  bu",
-   "begeni": 190,
+   "begeni": 193,
    "yorum": 9,
    "adres": "https://www.instagram.com/p/Dhdf1A5kVL3/",
-   "reach": 21722,
-   "views": 41200,
-   "saved": 175,
-   "shares": 310,
+   "reach": 22744,
+   "views": 42334,
+   "saved": 178,
+   "shares": 322,
    "follows": 0,
    "profile_visits": 87
   },
@@ -509,12 +517,12 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "koç sustuysa sevinme. balık çağırınca yine gelir, huyu kurusun 🤍  #bur",
-   "begeni": 295,
+   "begeni": 298,
    "yorum": 6,
    "adres": "https://www.instagram.com/p/Dha-E4fEe82/",
-   "reach": 20834,
-   "views": 39143,
-   "saved": 177,
+   "reach": 21160,
+   "views": 39654,
+   "saved": 181,
    "shares": 83,
    "follows": 3,
    "profile_visits": 48
@@ -525,15 +533,15 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "kaçıncı sıradasın? hayatında ilk neyin değişmesini istersin, yaz 🌙  #b",
-   "begeni": 1353,
+   "begeni": 1354,
    "yorum": 33,
    "adres": "https://www.instagram.com/p/DhYYnrckTJR/",
-   "reach": 122829,
-   "views": 198115,
-   "saved": 882,
-   "shares": 679,
+   "reach": 122936,
+   "views": 198707,
+   "saved": 887,
+   "shares": 680,
    "follows": 69,
-   "profile_visits": 274
+   "profile_visits": 275
   },
   {
    "id": "18128563451289846",
@@ -541,14 +549,14 @@
    "tur": "REELS",
    "bicim": "VIDEO",
    "bas": "çanakkale boğazı'nın eski adı hellespontos, yani helle'nin denizi. hel",
-   "begeni": 246,
+   "begeni": 247,
    "yorum": 1,
    "adres": "https://www.instagram.com/reel/DhYHlnNzhIL/",
-   "reach": 7232,
-   "views": 10145,
-   "saved": 72,
+   "reach": 7266,
+   "views": 10186,
+   "saved": 73,
    "shares": 117,
-   "ig_reels_avg_watch_time": 17021
+   "ig_reels_avg_watch_time": 17014
   },
   {
    "id": "18674055256035118",
@@ -556,15 +564,15 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "kaçıncı sıradasın? sana göre birinci kim olmalıydı, yaz 🤍  #burçlar #2",
-   "begeni": 1282,
+   "begeni": 1284,
    "yorum": 82,
    "adres": "https://www.instagram.com/p/DhXb7anEQUZ/",
-   "reach": 71004,
-   "views": 121281,
+   "reach": 71298,
+   "views": 121719,
    "saved": 569,
-   "shares": 1181,
+   "shares": 1182,
    "follows": 51,
-   "profile_visits": 417
+   "profile_visits": 421
   },
   {
    "id": "18110552777634256",
@@ -575,10 +583,10 @@
    "begeni": 271,
    "yorum": 2,
    "adres": "https://www.instagram.com/p/DhU33aFkeUu/",
-   "reach": 12189,
-   "views": 26578,
+   "reach": 12252,
+   "views": 26679,
    "saved": 72,
-   "shares": 280,
+   "shares": 283,
    "follows": 2,
    "profile_visits": 49
   },
@@ -588,11 +596,11 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "dolunay 24 aralık’ta, sabaha karşı 04.28’de. yükselenini biliyorsan ön",
-   "begeni": 140,
+   "begeni": 141,
    "yorum": 1,
    "adres": "https://www.instagram.com/p/DhTJPTqEVwA/",
-   "reach": 8880,
-   "views": 21170,
+   "reach": 8909,
+   "views": 21215,
    "saved": 35,
    "shares": 76,
    "follows": 0,
@@ -608,7 +616,7 @@
    "yorum": 1,
    "adres": "https://www.instagram.com/p/DgTBM56kWMv/",
    "reach": 13399,
-   "views": 26196,
+   "views": 26199,
    "saved": 81,
    "shares": 129,
    "follows": 6,
@@ -624,8 +632,8 @@
    "yorum": 8,
    "adres": "https://www.instagram.com/p/DgQYgMZkb-J/",
    "reach": 21941,
-   "views": 38835,
-   "saved": 171,
+   "views": 38840,
+   "saved": 170,
    "shares": 138,
    "follows": 8,
    "profile_visits": 69
@@ -640,7 +648,7 @@
    "yorum": 24,
    "adres": "https://www.instagram.com/p/DgN0OXPEdVY/",
    "reach": 40419,
-   "views": 67285,
+   "views": 67289,
    "saved": 783,
    "shares": 522,
    "follows": 34,
@@ -656,7 +664,7 @@
    "yorum": 44,
    "adres": "https://www.instagram.com/p/DgNfZDzETtz/",
    "reach": 35855,
-   "views": 52740,
+   "views": 52743,
    "saved": 581,
    "shares": 432,
    "follows": 25,
@@ -672,10 +680,10 @@
    "yorum": 5,
    "adres": "https://www.instagram.com/reel/DgIqgAVxyOl/",
    "reach": 4569,
-   "views": 6077,
+   "views": 6087,
    "saved": 61,
    "shares": 108,
-   "ig_reels_avg_watch_time": 18464
+   "ig_reels_avg_watch_time": 18434
   },
   {
    "id": "17894950536458865",
@@ -683,11 +691,11 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "kağıt üstünde hiç uymuyorlar ama… bu ikilileri görünce sen de şaşıraca",
-   "begeni": 1378,
+   "begeni": 1377,
    "yorum": 82,
    "adres": "https://www.instagram.com/p/DgIo36qEdv0/",
    "reach": 128986,
-   "views": 167889,
+   "views": 167891,
    "saved": 1867,
    "shares": 4312,
    "follows": 68,
@@ -703,7 +711,7 @@
    "yorum": 3,
    "adres": "https://www.instagram.com/p/DgHfgWHESA9/",
    "reach": 18521,
-   "views": 31437,
+   "views": 31438,
    "saved": 196,
    "shares": 158,
    "follows": 6,
@@ -718,11 +726,11 @@
    "begeni": 189,
    "yorum": 3,
    "adres": "https://www.instagram.com/reel/DgHSc4JxPF6/",
-   "reach": 13598,
-   "views": 16076,
+   "reach": 13606,
+   "views": 16085,
    "saved": 13,
    "shares": 156,
-   "ig_reels_avg_watch_time": 3109
+   "ig_reels_avg_watch_time": 3107
   },
   {
    "id": "17914590186579006",
@@ -734,7 +742,7 @@
    "yorum": 25,
    "adres": "https://www.instagram.com/p/DgHM9tbiJU5/",
    "reach": 11033,
-   "views": 22246,
+   "views": 22247,
    "saved": 61,
    "shares": 126,
    "follows": 2,
@@ -750,7 +758,7 @@
    "yorum": 9,
    "adres": "https://www.instagram.com/p/DgF8D04Ea8m/",
    "reach": 15948,
-   "views": 30590,
+   "views": 30592,
    "saved": 161,
    "shares": 338,
    "follows": 5,
@@ -765,11 +773,11 @@
    "begeni": 103,
    "yorum": 3,
    "adres": "https://www.instagram.com/reel/Df7zuQAA1Wn/",
-   "reach": 6010,
-   "views": 7831,
+   "reach": 6012,
+   "views": 7842,
    "saved": 57,
    "shares": 85,
-   "ig_reels_avg_watch_time": 20419
+   "ig_reels_avg_watch_time": 20434
   },
   {
    "id": "18136373500673056",
@@ -781,9 +789,9 @@
    "yorum": 42,
    "adres": "https://www.instagram.com/p/Df7lJk0EdOR/",
    "reach": 98251,
-   "views": 157670,
+   "views": 157675,
    "saved": 1138,
-   "shares": 1496,
+   "shares": 1497,
    "follows": 106,
    "profile_visits": 413
   },
@@ -796,11 +804,11 @@
    "begeni": 331,
    "yorum": 18,
    "adres": "https://www.instagram.com/reel/Df2p0zAJQ4m/",
-   "reach": 13693,
-   "views": 17806,
-   "saved": 229,
+   "reach": 13703,
+   "views": 17815,
+   "saved": 228,
    "shares": 211,
-   "ig_reels_avg_watch_time": 25303
+   "ig_reels_avg_watch_time": 25297
   },
   {
    "id": "18377053687240257",
@@ -812,7 +820,7 @@
    "yorum": 22,
    "adres": "https://www.instagram.com/p/Df2ioA0EVD4/",
    "reach": 39298,
-   "views": 65204,
+   "views": 65205,
    "saved": 879,
    "shares": 626,
    "follows": 43,
@@ -827,11 +835,11 @@
    "begeni": 288,
    "yorum": 9,
    "adres": "https://www.instagram.com/reel/Df0E3lBxuBG/",
-   "reach": 11577,
-   "views": 15502,
+   "reach": 11600,
+   "views": 15515,
    "saved": 142,
    "shares": 192,
-   "ig_reels_avg_watch_time": 21912
+   "ig_reels_avg_watch_time": 21931
   },
   {
    "id": "17969094495213187",
@@ -843,7 +851,7 @@
    "yorum": 15,
    "adres": "https://www.instagram.com/p/Dfz9ZP4kcDA/",
    "reach": 58608,
-   "views": 55183,
+   "views": 55186,
    "saved": 1026,
    "shares": 1519,
    "follows": 40,
@@ -859,10 +867,10 @@
    "yorum": 8,
    "adres": "https://www.instagram.com/reel/DfsWZTWR8vw/",
    "reach": 7791,
-   "views": 10781,
+   "views": 10787,
    "saved": 87,
    "shares": 102,
-   "ig_reels_avg_watch_time": 22867
+   "ig_reels_avg_watch_time": 22854
   },
   {
    "id": "18108412988254024",
@@ -874,10 +882,10 @@
    "yorum": 4,
    "adres": "https://www.instagram.com/reel/Dfb3E7yxqL_/",
    "reach": 14541,
-   "views": 19055,
+   "views": 19064,
    "saved": 307,
    "shares": 415,
-   "ig_reels_avg_watch_time": 20316
+   "ig_reels_avg_watch_time": 20314
   },
   {
    "id": "18090034376321875",
@@ -888,11 +896,11 @@
    "begeni": 298,
    "yorum": 13,
    "adres": "https://www.instagram.com/reel/DfZ-bCQot9Y/",
-   "reach": 17262,
-   "views": 22304,
+   "reach": 17273,
+   "views": 22324,
    "saved": 347,
    "shares": 335,
-   "ig_reels_avg_watch_time": 25099
+   "ig_reels_avg_watch_time": 25104
   },
   {
    "id": "18128874679868418",
@@ -904,7 +912,7 @@
    "yorum": 5,
    "adres": "https://www.instagram.com/p/DfXd1IwER4z/",
    "reach": 22957,
-   "views": 34897,
+   "views": 34898,
    "saved": 411,
    "shares": 249,
    "follows": 12,
@@ -916,14 +924,14 @@
    "tur": "REELS",
    "bicim": "VIDEO",
    "bas": "Komşu burçlar, takvimde senden hemen önceki ve sonraki, aranızda 30 de",
-   "begeni": 1810,
+   "begeni": 1809,
    "yorum": 32,
    "adres": "https://www.instagram.com/reel/DfVLYvhRO6k/",
    "reach": 73348,
-   "views": 94017,
+   "views": 94050,
    "saved": 1338,
    "shares": 2799,
-   "ig_reels_avg_watch_time": 34331
+   "ig_reels_avg_watch_time": 34332
   },
   {
    "id": "18120658910082628",
@@ -935,9 +943,9 @@
    "yorum": 116,
    "adres": "https://www.instagram.com/reel/DfU6f53x4ss/",
    "reach": 137454,
-   "views": 178494,
-   "saved": 2296,
-   "shares": 4358,
+   "views": 178551,
+   "saved": 2297,
+   "shares": 4360,
    "ig_reels_avg_watch_time": 25958
   },
   {
@@ -950,7 +958,7 @@
    "yorum": 11,
    "adres": "https://www.instagram.com/p/DfU6A9WEUTD/",
    "reach": 39439,
-   "views": 54599,
+   "views": 54600,
    "saved": 251,
    "shares": 347,
    "follows": 24,
@@ -962,14 +970,14 @@
    "tur": "REELS",
    "bicim": "VIDEO",
    "bas": "Quincunx (inconjunct), astrolojide aralarında 150 derece olan ve ne el",
-   "begeni": 8830,
+   "begeni": 8831,
    "yorum": 208,
    "adres": "https://www.instagram.com/reel/DfSgLOgRmLs/",
-   "reach": 338199,
-   "views": 430422,
-   "saved": 8222,
+   "reach": 338285,
+   "views": 430529,
+   "saved": 8221,
    "shares": 14651,
-   "ig_reels_avg_watch_time": 34634
+   "ig_reels_avg_watch_time": 34631
   },
   {
    "id": "18123230903291881",
@@ -981,7 +989,7 @@
    "yorum": 5,
    "adres": "https://www.instagram.com/p/DfSfl1TEZtE/",
    "reach": 22900,
-   "views": 43147,
+   "views": 43148,
    "saved": 251,
    "shares": 241,
    "follows": 11,
@@ -997,7 +1005,7 @@
    "yorum": 43,
    "adres": "https://www.instagram.com/p/DfKxwirEWZ7/",
    "reach": 57997,
-   "views": 83502,
+   "views": 83505,
    "saved": 875,
    "shares": 5371,
    "follows": 69,
@@ -1012,11 +1020,11 @@
    "begeni": 373,
    "yorum": 4,
    "adres": "https://www.instagram.com/reel/DfKtlktxCpd/",
-   "reach": 15185,
-   "views": 20024,
+   "reach": 15195,
+   "views": 20028,
    "saved": 137,
    "shares": 106,
-   "ig_reels_avg_watch_time": 13257
+   "ig_reels_avg_watch_time": 13258
   },
   {
    "id": "17892519570616997",
@@ -1027,11 +1035,11 @@
    "begeni": 468,
    "yorum": 7,
    "adres": "https://www.instagram.com/reel/De42dDgRJAY/",
-   "reach": 16898,
-   "views": 22851,
+   "reach": 16910,
+   "views": 22857,
    "saved": 217,
    "shares": 373,
-   "ig_reels_avg_watch_time": 17557
+   "ig_reels_avg_watch_time": 17561
   },
   {
    "id": "17987546763092084",
@@ -1043,10 +1051,10 @@
    "yorum": 113,
    "adres": "https://www.instagram.com/reel/Der6rQvxwXD/",
    "reach": 93557,
-   "views": 120955,
+   "views": 120969,
    "saved": 3006,
    "shares": 2558,
-   "ig_reels_avg_watch_time": 38684
+   "ig_reels_avg_watch_time": 38681
   },
   {
    "id": "17965237770209179",
@@ -1058,10 +1066,10 @@
    "yorum": 11,
    "adres": "https://www.instagram.com/reel/DepZ9cfx2kN/",
    "reach": 18981,
-   "views": 25231,
+   "views": 25235,
    "saved": 232,
    "shares": 494,
-   "ig_reels_avg_watch_time": 26828
+   "ig_reels_avg_watch_time": 26822
   },
   {
    "id": "18115998136824040",
@@ -1072,11 +1080,11 @@
    "begeni": 826,
    "yorum": 30,
    "adres": "https://www.instagram.com/reel/DefMYq1xHw2/",
-   "reach": 27965,
-   "views": 35796,
+   "reach": 27972,
+   "views": 35803,
    "saved": 725,
    "shares": 835,
-   "ig_reels_avg_watch_time": 30118
+   "ig_reels_avg_watch_time": 30113
   },
   {
    "id": "18099660059386323",
@@ -1088,10 +1096,10 @@
    "yorum": 270,
    "adres": "https://www.instagram.com/reel/DeXYR4iRsyh/",
    "reach": 120709,
-   "views": 175276,
+   "views": 175288,
    "saved": 5121,
    "shares": 4722,
-   "ig_reels_avg_watch_time": 43736
+   "ig_reels_avg_watch_time": 43734
   },
   {
    "id": "17962248165079125",
@@ -1103,10 +1111,10 @@
    "yorum": 19,
    "adres": "https://www.instagram.com/reel/DeSOhkHxV0I/",
    "reach": 18029,
-   "views": 23789,
+   "views": 23795,
    "saved": 264,
    "shares": 556,
-   "ig_reels_avg_watch_time": 26461
+   "ig_reels_avg_watch_time": 26462
   },
   {
    "id": "18136489375646233",
@@ -1118,10 +1126,10 @@
    "yorum": 291,
    "adres": "https://www.instagram.com/reel/DeKnRkkx9VG/",
    "reach": 105055,
-   "views": 145684,
-   "saved": 3103,
+   "views": 145689,
+   "saved": 3102,
    "shares": 3211,
-   "ig_reels_avg_watch_time": 45276
+   "ig_reels_avg_watch_time": 45274
   },
   {
    "id": "18014746193748319",
@@ -1133,7 +1141,7 @@
    "yorum": 51,
    "adres": "https://www.instagram.com/p/Dd9qMowEfXP/",
    "reach": 34506,
-   "views": 58185,
+   "views": 58186,
    "saved": 948,
    "shares": 408,
    "follows": 80,
@@ -1149,7 +1157,7 @@
    "yorum": 2,
    "adres": "https://www.instagram.com/p/Dd7DpCnkbXv/",
    "reach": 18551,
-   "views": 36137,
+   "views": 36139,
    "saved": 160,
    "shares": 187,
    "follows": 6,
@@ -1164,11 +1172,11 @@
    "begeni": 399,
    "yorum": 10,
    "adres": "https://www.instagram.com/reel/Dd4eRUPRr7j/",
-   "reach": 18565,
-   "views": 24151,
+   "reach": 18579,
+   "views": 24155,
    "saved": 205,
    "shares": 320,
-   "ig_reels_avg_watch_time": 20890
+   "ig_reels_avg_watch_time": 20886
   },
   {
    "id": "18095488088555056",
@@ -1180,7 +1188,7 @@
    "yorum": 80,
    "adres": "https://www.instagram.com/p/Dd16HlCERjX/",
    "reach": 329466,
-   "views": 170923,
+   "views": 170925,
    "saved": 4674,
    "shares": 27014,
    "follows": 260,
@@ -1196,10 +1204,10 @@
    "yorum": 145,
    "adres": "https://www.instagram.com/reel/DdzU6-4RC5y/",
    "reach": 104836,
-   "views": 150299,
+   "views": 150304,
    "saved": 4280,
    "shares": 3909,
-   "ig_reels_avg_watch_time": 46274
+   "ig_reels_avg_watch_time": 46272
   },
   {
    "id": "18268860688306065",
@@ -1211,7 +1219,7 @@
    "yorum": 100,
    "adres": "https://www.instagram.com/reel/DdtcxtUIobq/",
    "reach": 54866,
-   "views": 73481,
+   "views": 73482,
    "saved": 1158,
    "shares": 1902,
    "ig_reels_avg_watch_time": 20130
@@ -1226,7 +1234,7 @@
    "yorum": 7,
    "adres": "https://www.instagram.com/p/DdtHraGke8w/",
    "reach": 32769,
-   "views": 45559,
+   "views": 45560,
    "saved": 816,
    "shares": 752,
    "follows": 35,
@@ -1242,10 +1250,10 @@
    "yorum": 5,
    "adres": "https://www.instagram.com/reel/Ddrmwyux0qO/",
    "reach": 14182,
-   "views": 19931,
+   "views": 19938,
    "saved": 70,
    "shares": 27,
-   "ig_reels_avg_watch_time": 5397
+   "ig_reels_avg_watch_time": 5398
   },
   {
    "id": "18110808656030973",
@@ -1272,7 +1280,7 @@
    "yorum": 8,
    "adres": "https://www.instagram.com/p/DdpCHTPEb2O/",
    "reach": 13344,
-   "views": 26629,
+   "views": 26630,
    "saved": 134,
    "shares": 158,
    "follows": 1,
@@ -1288,7 +1296,7 @@
    "yorum": 2,
    "adres": "https://www.instagram.com/p/DdmdY77kfEy/",
    "reach": 9405,
-   "views": 20222,
+   "views": 20223,
    "saved": 61,
    "shares": 31,
    "follows": 5,
@@ -1303,11 +1311,11 @@
    "begeni": 11594,
    "yorum": 495,
    "adres": "https://www.instagram.com/reel/DdhbtqHRnKT/",
-   "reach": 292279,
-   "views": 369195,
-   "saved": 4773,
+   "reach": 292305,
+   "views": 369223,
+   "saved": 4771,
    "shares": 8637,
-   "ig_reels_avg_watch_time": 27137
+   "ig_reels_avg_watch_time": 27135
   },
   {
    "id": "17910121173521966",
@@ -1319,7 +1327,7 @@
    "yorum": 3,
    "adres": "https://www.instagram.com/p/DdhT_60kVv6/",
    "reach": 6918,
-   "views": 15901,
+   "views": 15902,
    "saved": 17,
    "shares": 44,
    "follows": 0,
@@ -1335,7 +1343,7 @@
    "yorum": 4,
    "adres": "https://www.instagram.com/p/DdhGL_hiDrL/",
    "reach": 16668,
-   "views": 25162,
+   "views": 25163,
    "saved": 240,
    "shares": 294,
    "follows": 7,
@@ -1351,7 +1359,7 @@
    "yorum": 3,
    "adres": "https://www.instagram.com/p/DdevJfGEe57/",
    "reach": 8887,
-   "views": 17607,
+   "views": 17608,
    "saved": 83,
    "shares": 98,
    "follows": 1,
@@ -1367,7 +1375,7 @@
    "yorum": 36,
    "adres": "https://www.instagram.com/p/DdeqNj4kcMB/",
    "reach": 34299,
-   "views": 50282,
+   "views": 50283,
    "saved": 680,
    "shares": 1101,
    "follows": 33,
@@ -1383,7 +1391,7 @@
    "yorum": 375,
    "adres": "https://www.instagram.com/reel/DdcLUMPR-sP/",
    "reach": 37839,
-   "views": 106262,
+   "views": 106275,
    "saved": 433,
    "shares": 551,
    "ig_reels_avg_watch_time": 17423
@@ -1398,7 +1406,7 @@
    "yorum": 12,
    "adres": "https://www.instagram.com/p/DdcDV2vEVAn/",
    "reach": 14132,
-   "views": 29390,
+   "views": 29391,
    "saved": 119,
    "shares": 183,
    "follows": 2,
@@ -1414,7 +1422,7 @@
    "yorum": 12,
    "adres": "https://www.instagram.com/p/DdZmnZMkdWN/",
    "reach": 90393,
-   "views": 82177,
+   "views": 82178,
    "saved": 2703,
    "shares": 4126,
    "follows": 140,
@@ -1426,12 +1434,12 @@
    "tur": "FEED",
    "bicim": "CAROUSEL_ALBUM",
    "bas": "Burcunun enerjisi burada ne kadar doğru yansıtılmış? ✨  Bunu görmesi g",
-   "begeni": 10867,
+   "begeni": 10866,
    "yorum": 97,
    "adres": "https://www.instagram.com/p/DdZYD3PiP0Z/",
    "reach": 365050,
-   "views": 347466,
-   "saved": 6971,
+   "views": 347469,
+   "saved": 6970,
    "shares": 18342,
    "follows": 435,
    "profile_visits": 1175
@@ -1442,13 +1450,13 @@
    "tur": "REELS",
    "bicim": "VIDEO",
    "bas": "Osmanlı’da Boğa’ya Sevr denirdi.✨  Eski yıldıznâmelerde Boğa; elindeki",
-   "begeni": 15651,
+   "begeni": 15652,
    "yorum": 535,
    "adres": "https://www.instagram.com/reel/DdYw-7ao4F2/",
    "reach": 326493,
-   "views": 407503,
-   "saved": 4851,
-   "shares": 10067,
+   "views": 407513,
+   "saved": 4849,
+   "shares": 10068,
    "ig_reels_avg_watch_time": 21030
   },
   {
@@ -1461,10 +1469,10 @@
    "yorum": 44,
    "adres": "https://www.instagram.com/reel/DdYokJAIZkQ/",
    "reach": 23434,
-   "views": 30398,
+   "views": 30399,
    "saved": 539,
    "shares": 763,
-   "ig_reels_avg_watch_time": 23215
+   "ig_reels_avg_watch_time": 23214
   },
   {
    "id": "18084309446679082",
@@ -1476,26 +1484,10 @@
    "yorum": 248,
    "adres": "https://www.instagram.com/reel/DdYXECMIz0h/",
    "reach": 191925,
-   "views": 253382,
-   "saved": 2867,
+   "views": 253384,
+   "saved": 2866,
    "shares": 4353,
    "ig_reels_avg_watch_time": 19687
-  },
-  {
-   "id": "17977860555108549",
-   "tarih": "2026-09-16T18:11:49+0000",
-   "tur": "FEED",
-   "bicim": "CAROUSEL_ALBUM",
-   "bas": "Seni gerçekten ne toparlıyor? ✨ Bazen sessizlik, bazen anlaşılmak, baz",
-   "begeni": 153,
-   "yorum": 2,
-   "adres": "https://www.instagram.com/p/DdW5m-1EbRt/",
-   "reach": 10033,
-   "views": 18267,
-   "saved": 87,
-   "shares": 70,
-   "follows": 0,
-   "profile_visits": 28
   }
  ]
 }
