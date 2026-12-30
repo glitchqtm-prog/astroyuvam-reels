@@ -152,5 +152,30 @@
   "saat": "20:56",
   "ad": "Hikaye: Burcun ne kadar nadir",
   "tur": "hikaye"
+ },
+ {
+  "id": "1230-1617-podyum",
+  "tarih": "2026-12-30",
+  "saat": "16:17",
+  "ad": "Podyuma en cok cikan burclar (podyum, normal Reels)",
+  "aciklama": "güzellik gezegeni venüs'ün iki burcu var, podyumda birbirlerinden bu kadar uzağa düşmüşler 👗\n\n1940'tan sonra doğmuş, doğum günü kayıtlı 19.300 kadın manken ve güzellik yarışmacısını saydık. sıralama burçların nüfustaki payına göre, güzellik puanı değil yani 🙂 doğum günleri wikidata'dan, hesap bizim",
+  "kapak": "v/1230-1617-podyum.jpg",
+  "ai": true,
+  "deneme": false,
+  "onay": true,
+  "talep": [
+   "The Prettiest Zodiac Sign: 11 mn",
+   "dunyanin en guzel burclari secilen 5 burc: 1,2 mn",
+   "aurasi en guclu burc: 2,3 mn",
+   "most common to least common: 2,2 mn",
+   "kendi en nadir burc: 772 bin"
+  ],
+  "en_yuksek": 11000000,
+  "muzik": {
+   "id": "1398708005534148",
+   "ad": "Walk - LAVLO",
+   "ses": 18,
+   "video": 100
+  }
  }
 ]
