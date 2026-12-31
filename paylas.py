@@ -82,7 +82,9 @@ def hazirla(x):
          'caption': x['aciklama'],
          }
     if x.get('deneme', True): v['trial_params'] = json.dumps({'graduation_strategy': 'SS_PERFORMANCE'})
-    else: v['share_to_feed'] = 'true'          # normal Reels: takipciler de gorur
+    else:                                      # normal Reels ancak denemede tutmussa: Umit 31.12.2026 'deneme olarak atacaktin, tutani normale alacaktik'
+        if not x.get('denemede_tuttu'): raise RuntimeError('normal Reels engellendi: once deneme olarak paylasilir, plana denemede_tuttu yazilmadan normal cikmaz')
+        v['share_to_feed'] = 'true'
     if x.get('kapak'): v['cover_url'] = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{x['kapak']}"
     else: v['thumb_offset'] = str(x.get('kapak_ms', 0))
     if x.get('ai', True): v['is_ai_generated'] = 'true'
