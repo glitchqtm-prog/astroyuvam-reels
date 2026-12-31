@@ -1,0 +1,30 @@
+name: Normale alinan Reelsi hikayeye koy
+on:
+  workflow_dispatch:
+    inputs:
+      is: { description: 'bak (yalniz okur) | dene (yayinlamaz) | yayinla', default: 'bak' }
+      sec: { description: 'plan numarasi (bos: normale_alindi isaretliler)', default: '' }
+permissions: { contents: write }
+concurrency: { group: hikaye }
+jobs:
+  is:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { IG_TOKEN: '${{ secrets.IG_TOKEN }}', FB_TOKEN: '${{ secrets.FB_TOKEN }}', SEC: '${{ inputs.sec }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/\n!/g/", sparse-checkout-cone-mode: false }
+      - if: inputs.is == 'bak'
+        run: python3 reels_hikaye.py bak
+      - if: inputs.is != 'bak'
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg > /dev/null; pip install -q pillow --break-system-packages || pip install -q pillow
+          python3 reels_hikaye.py hazirla
+          git config user.name astroyuvam-is; git config user.email is@users.noreply.github.com
+          git add -A h2; git diff --cached --quiet || { git -c user.name=hikaye -c user.email=hikaye@users.noreply.github.com commit -qm 'reels hikayesi'; for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; done; sleep 6; }
+          python3 reels_hikaye.py yayinla ${{ inputs.is == 'dene' && '--deneme' || '' }}
+      - if: always() && inputs.is == 'yayinla'
+        run: |
+          git add reels_hikaye.json 2>/dev/null && ! git diff --cached --quiet || exit 0
+          git -c user.name=hikaye -c user.email=hikaye@users.noreply.github.com commit -qm 'reels hikaye kaydi'
+          for i in 1 2 3 4; do git push -q && exit 0; git pull -q --rebase; done; exit 1
