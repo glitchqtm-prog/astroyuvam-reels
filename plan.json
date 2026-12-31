@@ -340,7 +340,7 @@
   "kapak": "v/0101-1023-tanisma.jpg",
   "ai": true,
   "deneme": true,
-  "onay": false,
+  "onay": true,
   "talep": [
    "instagram bhavyam.app 7. ev yoneticisi: 23,8 bin begeni, 50,9 bin paylasim",
    "instagram readthesky__: 11,6 bin begeni, 23,7 bin paylasim",
@@ -352,6 +352,7 @@
    "ad": "Me And My Piano - Jonny Houlihan",
    "ses": 18,
    "video": 100
-  }
+  },
+  "umit": "31.12.2026 18:43 izledi, 'bence bu iyi, bunu boyle yapabiliriz' dedi"
  }
 ]
