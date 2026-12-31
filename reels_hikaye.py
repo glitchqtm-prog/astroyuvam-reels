@@ -2,7 +2,7 @@
 """Denemeden NORMALE alinan (herkesle paylasilan) Reels'i hikayeye koyar (Umit 31.12.2026 21:17).
 bak: yalniz okur, denemelerin durumunu yazar | hazirla: h2/<id>.mp4 cizer | yayinla [--deneme]
 Hikaye: videonun ilk 15 sn'si (plan'da hikaye_sn varsa o kadar) kart icinde, ustte 'yeni video', altta 'devami profilimizde'."""
-import json, os, subprocess, sys, datetime as dt
+import json, os, subprocess, sys, urllib.request, datetime as dt
 from paylas import istek, oku, yaz, uid, bekle_hazir, TR, REPO, BRANCH
 DOSYA = 'reels_hikaye.json'
 def reels():
@@ -11,7 +11,7 @@ def reels():
 def durum(m):
     try: return istek(m, get={'fields': 'id,media_product_type,is_shared_to_feed,permalink'})
     except Exception as e: return {'hata': str(e)[:160]}
-def ciz(x, cikti, sn):
+def ciz(x, cikti, sn, kaynak='/tmp/reel.mp4'):
     from PIL import Image, ImageDraw, ImageFont
     W, H, en, boy = 1080, 1920, 770, 1368; X, Y = (W - en) // 2, 286
     yt = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yazitipi/Inter-SemiBold.otf')
@@ -22,7 +22,7 @@ def ciz(x, cikti, sn):
     s.save('/tmp/yazi.png')
     f = (f"[0:v]split[a][b];[a]scale=270:480,boxblur=14:2,scale={W}:{H}:flags=bicubic,eq=brightness=-0.10:saturation=1.1[z];[b]scale={en}:{boy}:flags=lanczos,format=rgba[k];[1:v]format=gray[g];[k][g]alphamerge[c];"
          f"[z][c]overlay={X}:{Y}[o];[o][2:v]overlay=0:0,format=yuv420p[v];[0:a]afade=t=out:st={sn - .35}:d=0.35[s]")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-t', str(sn), '-i', f"v/{x['id']}.mp4", '-loop', '1', '-t', str(sn), '-i', '/tmp/maske.png', '-loop', '1', '-t', str(sn), '-i', '/tmp/yazi.png', '-filter_complex', f, '-map', '[v]', '-map', '[s]', '-t', str(sn), '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', cikti], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-t', str(sn), '-i', kaynak, '-loop', '1', '-t', str(sn), '-i', '/tmp/maske.png', '-loop', '1', '-t', str(sn), '-i', '/tmp/yazi.png', '-filter_complex', f, '-map', '[v]', '-map', '[s]', '-t', str(sn), '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', cikti], check=True)
 def main():
     is_ = sys.argv[1]; sec = [a for a in os.environ.get('SEC', '').split(',') if a]; d = oku(DOSYA, {})
     if is_ == 'bak':
@@ -33,7 +33,8 @@ def main():
         for e in os.listdir('h2'): os.remove('h2/' + e)
         for k, x, m in reels():
             if sec and k not in sec or not sec and (k in d or not x.get('normale_alindi')): continue
-            subprocess.run(['git', 'sparse-checkout', 'disable'], check=False)
+            u = istek(m, get={'fields': 'media_url'}).get('media_url')   # yayindaki kopya (dosya yayindan sonra depodan kalkiyor)
+            urllib.request.urlretrieve(u, '/tmp/reel.mp4')
             ciz(x, f'h2/{k}.mp4', float(x.get('hikaye_sn', 15))); print('cizildi', k)
         return
     den = '--deneme' in sys.argv; hata = False
