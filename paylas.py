@@ -102,6 +102,7 @@ def zayif(x):
     """29.12.2026 onlemi: talebi olculmemis Reels yayina giremez. plan.json'da 'talep': [en az 3 olcum: baglanti/hesap + izlenme],
     'en_yuksek': en az 500000 olmali (konu-secimi.md kapisi)."""
     if x.get('tur') in ('hikaye', 'kaydirma') or x['tarih'] < '2026-12-30': return False
+    if x.get('deneme') is True and x.get('umit') and len(x.get('talep') or []) >= 3: return False   # Umit videoyu izleyip DENEME icin acikca onayladi
     return len(x.get('talep') or []) < 3 or int(x.get('en_yuksek') or 0) < 500000
 
 def main():
