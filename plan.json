@@ -330,5 +330,28 @@
    "video": 100
   },
   "umit": "31.12.2026 17:37: paylasma sorusuna 'tamam, tamam, tamam' dedi"
+ },
+ {
+  "id": "0101-1023-tanisma",
+  "tarih": "2027-01-01",
+  "saat": "10:23",
+  "ad": "Evlenecegin kisiyle nerede tanisirsin: 7. ev yoneticisi (ogreten 1. bolum, DENEME Reels)",
+  "aciklama": "yükselenini bulunca gerisi geliyo, evlilik gezegenin hangi evdeyse hikâye orda başlıyo 💍\n\nevliler, eşinizi ilk gördüğünüz yer hangi eve çıktı? sembolik bi yorum tabii 🙂",
+  "kapak": "v/0101-1023-tanisma.jpg",
+  "ai": true,
+  "deneme": true,
+  "onay": false,
+  "talep": [
+   "instagram bhavyam.app 7. ev yoneticisi: 23,8 bin begeni, 50,9 bin paylasim",
+   "instagram readthesky__: 11,6 bin begeni, 23,7 bin paylasim",
+   "instagram astrologuz.app: 18,6 bin begeni, 21,8 bin paylasim"
+  ],
+  "en_yuksek": 50900,
+  "muzik": {
+   "id": "598540618667851",
+   "ad": "Me And My Piano - Jonny Houlihan",
+   "ses": 18,
+   "video": 100
+  }
  }
 ]
