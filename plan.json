@@ -280,5 +280,30 @@
    "ses": 18,
    "video": 100
   }
+ },
+ {
+  "id": "1231-1807-kirilinca",
+  "tarih": "2026-12-31",
+  "saat": "18:07",
+  "ad": "Kirilinca kac gunde gecer (tek ekran liste, DENEME Reels)",
+  "aciklama": "evdekine gönder, kendini savunsun 😄\n\nburçların kırılma hali, sembolik bi yorum tabii",
+  "kapak": "v/1231-1807-kirilinca.jpg",
+  "ai": true,
+  "deneme": true,
+  "onay": true,
+  "sessiz": true,
+  "umit": "31.12.2026 16:39 izledi, 'bence paylas' dedi",
+  "talep": [
+   "youtube Hg_MJcnwMSM burclar ne kadar kin tutar: 292 bin",
+   "youtube 0dt5dh6o5lo burclarin sinir yuzdesi: 281 bin",
+   "youtube fKmz1Qw1r5E sinirlenince burcun: 103 bin"
+  ],
+  "en_yuksek": 292000,
+  "muzik": {
+   "id": "1834841137494500",
+   "ad": "Cool - LAVLO",
+   "ses": 85,
+   "video": 100
+  }
  }
 ]

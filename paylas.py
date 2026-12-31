@@ -91,7 +91,7 @@ def hazirla(x):
     fb = bool(x.get('muzik'))
     if fb:                                       # Instagram'in kendi kutuphanesinden parca; anlatimin altinda kalir
         m = x['muzik']; ses, vid = int(m.get('ses', 12)), int(m.get('video', 100))
-        if not (str(m['id']).isdigit() and 1 <= ses <= 40 and 60 <= vid <= 100): raise RuntimeError('muzik ayari uygun degil')
+        if not (str(m['id']).isdigit() and 1 <= ses <= (100 if x.get('sessiz') else 40) and 60 <= vid <= 100): raise RuntimeError('muzik ayari uygun degil')
         v['audio_configuration'] = json.dumps({'audio_id': str(m['id']), 'audio_volume': ses, 'video_volume': vid})
     return bekle_hazir(istek(f'{fb_uid() if fb else uid()}/media', v, fb=fb)['id'], fb=fb)
 
