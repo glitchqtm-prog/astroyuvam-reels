@@ -1,0 +1,25 @@
+name: Sabah ayiklama
+on:
+  workflow_dispatch:
+    inputs:
+      sil: { description: 'evet yazilmazsa yalniz listeler', default: 'hayir' }
+  schedule:
+    - cron: '7 6 * * *'    # 09:07 Turkiye
+    - cron: '47 6 * * *'   # yedek
+permissions: { contents: write }
+concurrency: { group: sabah }
+jobs:
+  sabah:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/\n!/g/", sparse-checkout-cone-mode: false }
+      - env: { IG_TOKEN: '${{ secrets.IG_TOKEN }}', FB_TOKEN: '${{ secrets.FB_TOKEN }}' }
+        run: python3 sabah.py ${{ (github.event_name == 'schedule' || inputs.sil == 'evet') && '--sil' || '' }}
+      - if: always()
+        run: |
+          git config user.name astroyuvam-is; git config user.email is@users.noreply.github.com
+          git add durum.json; git add sabah.json 2>/dev/null || true; git diff --cached --quiet && exit 0
+          git commit -qm 'sabah ayiklama'
+          for i in 1 2 3 4; do git push -q && exit 0; git pull -q --rebase; done; exit 1
