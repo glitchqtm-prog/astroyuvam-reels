@@ -21,7 +21,7 @@ def ciz(x, cikti, sn):
         f = ImageFont.truetype(yt, b); d.text(((W - d.textlength(t, font=f)) / 2, y), t, font=f, fill=(255, 246, 232, 255))
     s.save('/tmp/yazi.png')
     f = (f"[0:v]split[a][b];[a]scale=270:480,boxblur=14:2,scale={W}:{H}:flags=bicubic,eq=brightness=-0.10:saturation=1.1[z];[b]scale={en}:{boy}:flags=lanczos,format=rgba[k];[1:v]format=gray[g];[k][g]alphamerge[c];"
-         f"[z][c]overlay={X}:{Y}[o];[o][2:v]overlay=0:0,format=yuv420p[v];[0:a]afade=t=out:st={sn - .35}:d=.35[s]")
+         f"[z][c]overlay={X}:{Y}[o];[o][2:v]overlay=0:0,format=yuv420p[v];[0:a]afade=t=out:st={sn - .35}:d=0.35[s]")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-t', str(sn), '-i', f"v/{x['id']}.mp4", '-loop', '1', '-t', str(sn), '-i', '/tmp/maske.png', '-loop', '1', '-t', str(sn), '-i', '/tmp/yazi.png', '-filter_complex', f, '-map', '[v]', '-map', '[s]', '-t', str(sn), '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', cikti], check=True)
 def main():
     is_ = sys.argv[1]; sec = [a for a in os.environ.get('SEC', '').split(',') if a]; d = oku(DOSYA, {})
