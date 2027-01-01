@@ -1,0 +1,19 @@
+name: Baska hesap sayilari (yalnizca okur)
+on:
+  workflow_dispatch:
+    inputs:
+      hesaplar: { description: 'virgulle hesap adlari', required: true }
+      adet: { description: 'hesap basina gonderi', default: '150' }
+permissions: { contents: read }
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, filter: 'blob:none', sparse-checkout: "/*\n!/v/", sparse-checkout-cone-mode: false }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y tesseract-ocr tesseract-ocr-tur imagemagick > /dev/null
+      - env: { FB_TOKEN: '${{ secrets.FB_TOKEN }}', HESAPLAR: '${{ inputs.hesaplar }}', ADET: '${{ inputs.adet }}' }
+        run: python3 rakip.py
+      - uses: actions/upload-artifact@v4
+        with: { name: rakip, path: rakip.json, retention-days: 1 }
