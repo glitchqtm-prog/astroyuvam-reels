@@ -397,5 +397,30 @@
   },
   "umit": "31.12.2026 17:37 'Her sabah bana sormadan uygulayabilirsin'; 21:11 'illa ki denemede paylasilacak'",
   "hikaye_sn": 20.6
+ },
+ {
+  "id": "0101-2141-sonsoz1",
+  "tarih": "2027-01-01",
+  "saat": "21:41",
+  "ad": "Evde son soz kimde 1: Basak + Oglak (DENEME Reels, seri)",
+  "aciklama": "başak'la oğlak'ın evinde taç kimde 👑\n\nsırada boğa'yla akrep var, orda işler biraz karışıyo",
+  "kapak": "v/0101-2141-sonsoz1.jpg",
+  "ai": true,
+  "deneme": true,
+  "onay": true,
+  "talep": [
+   "instagram burclardanfazlasi iki burc serisi: 31 bolum, en zayifi 37 bin, en iyisi 378 bin izlenme (1.01 resmi veri)",
+   "instagram yildizlarinyorungesi 'Basak vs Oglak' 527 bin izlenme, 'Basak + Oglak evlenirse' 158 bin",
+   "bizde iki burcun arasi: 150 derece 430 bin, karsit burc 178 bin izlenme (olcum.json)"
+  ],
+  "en_yuksek": 527341,
+  "muzik": {
+   "id": "5996085227156818",
+   "ad": "In A Pickle (Instrumental) - Neko Fuzz",
+   "ses": 14,
+   "video": 100
+  },
+  "umit": "1.01.2027 12:33 'seri denemeleri de yapmaliyiz. Tutan serilere bakmaliyiz'; 31.12 17:37 'Her sabah bana sormadan uygulayabilirsin'",
+  "hikaye_sn": 0.5
  }
 ]
