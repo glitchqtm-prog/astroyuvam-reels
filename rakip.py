@@ -20,3 +20,5 @@ for ad in os.environ['HESAPLAR'].split(','):
             except Exception as e: x['kapak'] = 'okunamadi ' + str(e)[:60]
     S[ad] = {**prof, 'gonderiler': L}; print(ad, prof, len(L))
 json.dump(S, open('rakip.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+for ad, v in S.items():
+    for x in v['gonderiler']: print('RK', ad, x['timestamp'][:16], x['media_type'][0], x.get('like_count'), x.get('comments_count'), x['permalink'].split('/')[-2], '|', (x.get('kapak') or '')[:150], '|', (x.get('caption') or '')[:70].replace('\n', ' '), flush=True)
