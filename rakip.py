@@ -16,7 +16,11 @@ for ad in os.environ['HESAPLAR'].split(','):
         u = x.pop('media_url', None); ch = (x.pop('children', None) or {}).get('data', []); x['slayt'] = len(ch); u = (ch[0].get('media_url') if ch else None) or u
         if u and x['media_type'] != 'VIDEO':
             try:
-                urllib.request.urlretrieve(u, '/tmp/kp/a.jpg'); t = subprocess.run('convert /tmp/kp/a.jpg -resize 1400x /tmp/kp/b.png && tesseract /tmp/kp/b.png - -l eng+tur --psm 6 2>/dev/null', shell=True, capture_output=True, text=True).stdout; x['kapak'] = ' '.join(t.split())[:260]
+                urllib.request.urlretrieve(u, '/tmp/kp/a.jpg'); en = ''
+                for f in ('-colorspace Gray -blur 0x2 -auto-threshold OTSU', '-channel G -separate -blur 0x2 -auto-threshold OTSU', '-channel R -separate -blur 0x2 -auto-threshold OTSU', '-colorspace Gray -blur 0x2 -auto-threshold OTSU -negate'):
+                    t = subprocess.run(f'convert /tmp/kp/a.jpg -resize 900x {f} /tmp/kp/b.png && tesseract /tmp/kp/b.png - -l eng --psm 6 2>/dev/null', shell=True, capture_output=True, text=True).stdout; w = [k for k in t.split() if sum(c.isalpha() for c in k) >= 3]; t = ' '.join(t.split())[:200]
+                    if sum(map(len, w)) > sum(len(k) for k in en.split() if sum(c.isalpha() for c in k) >= 3): en = t
+                x['kapak'] = en
             except Exception as e: x['kapak'] = 'okunamadi ' + str(e)[:60]
     S[ad] = {**prof, 'gonderiler': L}; print(ad, prof, len(L))
 json.dump(S, open('rakip.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
