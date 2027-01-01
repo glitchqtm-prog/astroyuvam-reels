@@ -83,7 +83,7 @@ def hazirla(x):
          }
     if x.get('deneme', True): v['trial_params'] = json.dumps({'graduation_strategy': 'SS_PERFORMANCE'})
     else:                                      # normal Reels ancak denemede tutmussa: Umit 31.12.2026 'deneme olarak atacaktin, tutani normale alacaktik'
-        if not x.get('denemede_tuttu'): raise RuntimeError('normal Reels engellendi: once deneme olarak paylasilir, plana denemede_tuttu yazilmadan normal cikmaz')
+        if not (x.get('denemede_tuttu') or dogrudan(x)): raise RuntimeError('normal Reels engellendi: once deneme olarak paylasilir, plana denemede_tuttu yazilmadan normal cikmaz')
         v['share_to_feed'] = 'true'
     if x.get('kapak'): v['cover_url'] = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{x['kapak']}"
     else: v['thumb_offset'] = str(x.get('kapak_ms', 0))
@@ -100,10 +100,15 @@ def hikaye_baslat():
     r = subprocess.run(['gh', 'workflow', 'run', 'hikaye.yml', '-R', REPO, '--ref', BRANCH, '-f', 'deneme=false'], capture_output=True, text=True)
     print('hikaye isi', 'basladi' if r.returncode == 0 else 'baslamadi: ' + r.stderr[:200]); return r.returncode == 0
 
+def dogrudan(x):
+    """Umit'in tek tek, kendi sozuyle 'bunu denemesiz normal paylas' dedigi video. Alana sozu ve tarihi aynen yazilir."""
+    return x.get('deneme') is False and len(str(x.get('umit_dogrudan_normal') or '')) > 30 and len(x.get('talep') or []) >= 3
+
 def zayif(x):
     """29.12.2026 onlemi: talebi olculmemis Reels yayina giremez. plan.json'da 'talep': [en az 3 olcum: baglanti/hesap + izlenme],
     'en_yuksek': en az 500000 olmali (konu-secimi.md kapisi)."""
     if x.get('tur') in ('hikaye', 'kaydirma') or x['tarih'] < '2026-12-30': return False
+    if dogrudan(x): return False
     if x.get('deneme') is True and x.get('umit') and len(x.get('talep') or []) >= 3: return False   # Umit videoyu izleyip DENEME icin acikca onayladi
     return len(x.get('talep') or []) < 3 or int(x.get('en_yuksek') or 0) < 500000
 

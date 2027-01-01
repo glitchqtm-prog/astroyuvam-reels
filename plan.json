@@ -355,11 +355,11 @@
   "id": "0102-1237-tanisma2",
   "tarih": "2027-01-02",
   "saat": "10:41",
-  "ad": "Evlenecegin kisiyle nerede tanisirsin 2: kalan alti ev + gezegen tablosu (DENEME Reels)",
+  "ad": "Evlenecegin kisiyle nerede tanisirsin 2: kalan alti ev + gezegen tablosu (NORMAL Reels)",
   "aciklama": "ilk bölümden kalan altı ev: 2, 5, 7, 8, 10 ve 12 💍\n\nyükselenini bul, tablodaki gezegen haritanda hangi evdeyse orası. sembolik bi yorum tabii 🙂\n\ntek tek bakmak istemezsen link biyografide, sitede Keşfet → Testler & Sayılar → Nerede Tanışacaksın",
   "kapak": "v/0102-1237-tanisma2.jpg",
   "ai": true,
-  "deneme": true,
+  "deneme": false,
   "onay": true,
   "talep": [
    "bizde 1. bolum: 3 saatte 9573 izlenme, 285 kaydetme, 106 paylasim (olcum.json 1.01 13:33)",
@@ -373,7 +373,8 @@
    "ses": 18,
    "video": 100
   },
-  "umit": "1.01.2027 12:33 'Hic seri de yapamiyoruz seri denemeleri de yapmaliyiz'; 1. bolum 3 saatte 9.573 izlenme, yorumlarda 2. ve 8. ev soruldu; 1.01 19:14 nasil hesaplandigini soranlara biyografideki arac soylensin; 1.01 22:26 'yarin sabah paylasacagimiz ilk sey bunun kalan evleri olabilir' -> 10:41'e alindi"
+  "umit": "1.01.2027 12:33 'Hic seri de yapamiyoruz seri denemeleri de yapmaliyiz'; 1. bolum 3 saatte 9.573 izlenme, yorumlarda 2. ve 8. ev soruldu; 1.01 19:14 nasil hesaplandigini soranlara biyografideki arac soylensin; 1.01 22:26 'yarin sabah paylasacagimiz ilk sey bunun kalan evleri olabilir' -> 10:41'e alindi",
+  "umit_dogrudan_normal": "1.01.2027 22:36 'Bence bunu ilk direkt normal paylasabiliriz' - tutmazsa kaldirilacak"
  },
  {
   "id": "0103-1231-uzulunce",
